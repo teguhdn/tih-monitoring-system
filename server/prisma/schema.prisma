@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  role      String   // admin, pengelola, pimpinan
+  createdAt DateTime @default(now())
+}
+
+model Program {
+  id            Int        @id @default(autoincrement())
+  nama_program  String
+  jenis_program String     // regular, case
+  tahun         Int
+  pic           String
+  status        String     // active, finished
+  kegiatan      Kegiatan[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Kegiatan {
+  id                Int      @id @default(autoincrement())
+  program           Program  @relation(fields: [program_id], references: [id], onDelete: Cascade)
+  program_id        Int
+  nama_kegiatan     String
+  metode_kegiatan   String   @default("offline") // online, offline, hybrid
+  nama_mitra        String?
+  lokasi_kegiatan   String?
+  link_kegiatan     String?
+  pic               String
+  tanggal_mulai     DateTime
+  tanggal_selesai   DateTime
+  jam_mulai         String   @default("09:00")
+  jam_selesai       String   @default("17:00")
+  
+  target_peserta_online    Int @default(0)
+  realisasi_peserta_online Int @default(0)
+  target_peserta_offline   Int @default(0)
+  realisasi_peserta_offline Int @default(0)
+  
+  total_target_peserta    Int @default(0)
+  total_realisasi_peserta Int @default(0)
+
+  progres           Float    @default(0) // 0-100
+  status            String   // draft, on_progress, done, delayed
+  output_kegiatan   String?
+  kendala           String?
+  tindak_lanjut     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}

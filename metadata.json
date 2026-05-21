@@ -1,0 +1,6 @@
+{
+  "name": "TIH Monitoring System",
+  "description": "MVP Phase 1: Monitoring program dan kegiatan Talent and Innovation Hub (TIH)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
